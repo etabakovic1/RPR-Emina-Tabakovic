@@ -108,7 +108,7 @@ public class Osoba {
     }
 
     public boolean mozeUcestvovatiUProjektu(boolean voditeljProjekta) {
-        if (this.uloga == model.Uloga.NASTAVNO_OSOBLJE || (!voditeljProjekta && this.uloga == Uloga.STUDENT)) {
+        if (this.uloga == model.Uloga.NASTAVNO_OSOBLJE || (!voditeljProjekta && this.uloga == model.Uloga.STUDENT)) {
             return true;
         }
         return false;
