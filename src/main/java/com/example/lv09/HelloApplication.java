@@ -1,5 +1,7 @@
 package com.example.lv09;
 
+import com.example.lv09.controller.OsobaController;
+import com.example.lv09.model.OsobaModel;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -10,10 +12,16 @@ import java.io.IOException;
 public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
+        OsobaModel osobaModel = OsobaModel.getInstance();
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
+        fxmlLoader.setController(new OsobaController(osobaModel));
+        Scene scene = new Scene(fxmlLoader.load(), 300, 500);
+        stage.setTitle("Dodaj osobu!");
         stage.setScene(scene);
         stage.show();
+    }
+
+    public static void main(String[] args) {
+        launch();
     }
 }
